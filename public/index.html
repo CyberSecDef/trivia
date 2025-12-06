@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Web Trivia Arena</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">🧠 Web Trivia Arena</div>
+      <div class="status">
+        <span id="conn-dot" class="dot dot-red"></span>
+        <span id="conn-text">Disconnected</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <form id="name-form">
+        <input id="name-input" type="text" maxlength="16" placeholder="Enter your name (max 16)" />
+        <button type="submit">Set Name</button>
+      </form>
+      <div class="round-info">
+        <span id="round-label">Round —</span>
+        <span id="timer">20.0s</span>
+      </div>
+    </section>
+
+    <main class="layout">
+      <!-- Left: Tokens and Question -->
+      <section class="board">
+        <div id="tokens" class="tokens"></div>
+
+        <div id="question-area" class="question-area">
+          <div id="category-pill" class="category-pill"></div>
+          <div id="question-text" class="question-text">Waiting for question…</div>
+          <div id="answers" class="answers"></div>
+        </div>
+      </section>
+
+      <!-- Right: Leaderboard + Event Log -->
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>🏆 Leaderboard (Top 10)</h3>
+          <ul id="leaderboard" class="leaderboard"></ul>
+        </div>
+        <div class="panel">
+          <h3>📣 Event Log</h3>
+          <ul id="event-log" class="event-log"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Winner Modal -->
+  <div id="winner-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="winner-title">You won!</h2>
+      <p>New game starts soon…</p>
+      <button id="modal-close">Close</button>
+    </div>
+    <canvas id="confetti"></canvas>
+  </div>
+  
+  <script src="client.js"></script>
+</body>
+</html>
